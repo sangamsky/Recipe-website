@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+}
+
+/* Header */
+header {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 107, 107, 0.7);
+    padding: 15px;
+    text-align: center;
+    color: rgb(216, 27, 27);
+}
+
+/* Navbar */
+nav a {
+    margin: 0 10px;
+    color: rgb(174, 29, 29);
+    text-decoration: none;
+}
+
+/* FILTER BUTTONS */
+.filters {
+    margin-top: 10px;
+}
+
+.filters input {
+    display: none;
+}
+
+.filters label {
+    margin: 5px;
+    padding: 6px 15px;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filters label:hover {
+    background: #ff6b6b;
+    color: white;
+}
+
+/* Intro */
+.intro {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Recipes Grid */
+.recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* FILTER LOGIC */
+#veg:checked ~ .content .card:not(.veg) {
+    display: none;
+}
+
+#nonveg:checked ~ .content .card:not(.nonveg) {
+    display: none;
+}
+
+#dessert:checked ~ .content .card:not(.dessert) {
+    display: none;
+}
+
+#all:checked ~ .content .card {
+    display: block;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #222;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 20px;
+    }
+}
